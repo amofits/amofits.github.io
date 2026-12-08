@@ -118,15 +118,18 @@ h1 span{color:#F60908}
     e.preventDefault();
     window.__clicou = true;
     track('Lead', { content_name: 'Grupo Am Fits' });
-    if (android) {
-      // Abre direto no app (WhatsApp ou WhatsApp Business). Sem o app, cai no convite normal.
-      location.href = 'intent://chat?code=' + CODE + '#Intent;scheme=whatsapp;S.browser_fallback_url=' + encodeURIComponent(WEB) + ';end';
-    } else if (ios) {
-      location.href = APP;
-    } else {
-      location.href = WEB; // computador
-      return;
-    }
+    // Espera um instante para o evento do Pixel sair antes de abrir o WhatsApp
+    setTimeout(() => {
+      if (android) {
+        // Abre direto no app (WhatsApp ou WhatsApp Business). Sem o app, cai no convite normal.
+        location.href = 'intent://chat?code=' + CODE + '#Intent;scheme=whatsapp;S.browser_fallback_url=' + encodeURIComponent(WEB) + ';end';
+      } else if (ios) {
+        location.href = APP;
+      } else {
+        location.href = WEB; // computador
+      }
+    }, 150);
+    if (!android && !ios) return;
     setTimeout(() => {
       if (!saiu && !document.hidden) {
         ajuda.classList.add('on');
